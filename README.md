@@ -1,24 +1,14 @@
-# README
+# Проект "Зоопарк"
+## Перше рішення: ActiveRecord Scopes
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Реалізація фільтрації за допомогою ActiveRecord `scopes` безпосередньо у моделі `Animal`.
 
-Things you may want to cover:
+*   `zoo/app/models/animal.rb`
 
-* Ruby version
+## Друге рішення: ServiceObject + QueryObject + Dry::Monads
 
-* System dependencies
+Більш архітектурно відокремлене рішення, що використовує сервісні об'єкти та об'єкти запитів для бізнес-логіки та фільтрації, з обробкою результатів за допомогою `Dry::Monads`.
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+*   `zoo/app/queries/animal_query.rb`
+*   `zoo/app/services/animal_filter_service.rb`
+*   `zoo/app/services/application_service.rb`
