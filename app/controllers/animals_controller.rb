@@ -3,7 +3,16 @@ class AnimalsController < ApplicationController
 
   # GET /animals or /animals.json
   def index
-    @animals = Animal.all
+    filter_params = params.permit(:species, :age_less_than, :sex).to_h.symbolize_keys
+    # TODO: Тут я б використав DRY validation, для того щоб прибрати стронг параметри, але для тестового і так піде )
+    result = AnimalFilterService.new(filter_params).call
+
+    result.fmap do |animals|
+      @animals = animals
+    end.or do |error_message|
+      flash[:alert] = error_message
+      @animals = Animal.none
+    end
   end
 
   # GET /animals/1 or /animals/1.json
